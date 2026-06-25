@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   yemek-api:
@@ -11,7 +10,7 @@ services:
       - MONGO_URI=mongodb://mongo:27017/ 
     depends_on:
       - mongo
-
+ # later on adding a healtcheck for mongo service would be a good idea to ensure that the API doesn't start before the database is ready.
   mongo:
     image: mongo:7
     container_name: mongo_db_container

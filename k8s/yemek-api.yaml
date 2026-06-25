@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yemek-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: yemek-api
+  template:
+    metadata:
+      labels:
+        app: yemek-api
+    spec:
+      containers:
+      - name: yemek-api
+        image: yemek-api:v1
+        imagePullPolicy: Never        # yerel imaj, internetten arama
+        ports:
+        - containerPort: 8000
+        env:
+        - name: MONGO_URI
+          value: "mongodb://mongo-0.mongo:27017,mongo-1.mongo:27017,mongo-2.mongo:27017/?replicaSet=rs0"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yemek-api
+spec:
+  type: NodePort                  # dışarı açılsın (mongo'da bu yoktu!)
+  selector:
+    app: yemek-api
+  ports:
+  - port: 80                      # Service'in küme içi portu
+    targetPort: 8000              # Pod'daki app'in portu
+    nodePort: 30080               # dış dünyaya açılan port (30000-32767)

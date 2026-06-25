@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  yemek-api:
+    build: .
+    container_name: yemek_api_container
+    ports:
+      - "8000:8000"
+    environment:
+      # İşte sihir burada! Artık localhost değil, veritabanı servisinin adını kullanıyoruz
+      - MONGO_URI=mongodb://mongo:27017/ 
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: mongo_db_container
+    ports:
+      - "27017:27017"
+    volumes:
+      # Verilerin silinmemesi için kalıcı bir volume (disk) bağlıyoruz
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

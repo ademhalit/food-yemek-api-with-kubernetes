@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yemek-config
+data:
+  MONGO_HOST: "mongo"          # mongo Service'inin adı (birazdan kuracağız)
+  MONGO_DB: "yemekdb"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: yemek-secret
+type: Opaque
+stringData:
+  MONGO_USER: "admin"
+  MONGO_PASSWORD: "admin123"

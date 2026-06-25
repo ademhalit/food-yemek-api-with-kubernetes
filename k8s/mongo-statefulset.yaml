@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+  labels:
+    app: mongo
+spec:
+  clusterIP: None        # <-- headless yapan satır
+  selector:
+    app: mongo
+  ports:
+  - port: 27017
+    targetPort: 27017
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo
+spec:
+  serviceName: mongo        # (1) hangi headless service'i kullanacağı
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mongo            # (A) sahiplenme — Deployment'taki gibi
+  template:
+    metadata:
+      labels:
+        app: mongo          # (B) ürettiği Pod'a basacağı etiket — (A) ile aynı
+    spec:
+      containers:
+      - name: mongo
+        image: mongo:7
+        command:                          # (2) Mongo'yu replica set modunda başlat
+        - mongod
+        - "--replSet"
+        - "rs0"
+        - "--bind_ip_all"
+        ports:
+        - containerPort: 27017
+        volumeMounts:
+        - name: mongo-storage             # (3) her Pod bunu kendi PVC'sine bağlar
+          mountPath: /data/db
+  volumeClaimTemplates:                   # (4) "her Pod için bir PVC üret" KALIBI
+  - metadata:
+      name: mongo-storage
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 1Gi

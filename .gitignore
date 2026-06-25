@@ -1,0 +1,28 @@
+# --- Ortam / gizli ---
+.env
+*.env
+
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# --- IDE / editör ---
+.vscode/
+.idea/
+*.swp
+
+# --- İşletim sistemi ---
+.DS_Store
+Thumbs.db
+
+# --- Loglar / geçici ---
+*.log
+tmp/
+
+
+.agents
+.codex
